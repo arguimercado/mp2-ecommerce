@@ -48,8 +48,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T11** [UI] Shared components: `Price`, `ProductImage` (onError placeholder), `EmptyState`, `QuantityStepper` — depends on T06
       Done when: `ProductImage.test: falls back on error` passes.
       Note: components Price, ProductImage (placeholder keeps alt + size; retries on new src without an effect), EmptyState (Card-based, optional h1), QuantityStepper (decrease disabled at 1, increase stays enabled at 10). lib/tap-target.ts holds the 44 px mobile min-size classes (radix-nova controls are 28–36 px). Tests: ProductImage (3), QuantityStepper (2).
-- [ ] **T12** [UI] `AddToCartButton` (store + Sonner toasts for added / limit-reached; disabled when out of stock) and `CartBadge` — depends on T10, T11 — covers AC-02, AC-10, AC-11, AC-12
+- [x] **T12** [UI] `AddToCartButton` (store + Sonner toasts for added / limit-reached; disabled when out of stock) and `CartBadge` — depends on T10, T11 — covers AC-02, AC-10, AC-11, AC-12
       Done when: `AddToCartButton.test` passes.
+      Note: AddToCartButton (visible 'Add to cart' + sr-only product name, so voice-control labels match), CartBadge (count in aria-label 'Cart, N items'; Badge hidden at 0). Toast wording centralised in components/cart-feedback.ts (notifyAddResult, LIMIT_MESSAGE, cartLabel). AddToCartButton.test.tsx (6 tests, real Toaster).
 - [ ] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
       Done when: `RootLayout.test: badge hidden at 0, shows N` passes.
 - [ ] **T14** [UI] `ProductCard` + `ListingToolbar` (ToggleGroup, Input, Select) — depends on T07, T12
