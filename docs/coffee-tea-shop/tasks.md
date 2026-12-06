@@ -76,8 +76,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
       Note: Automated pass in real Chrome (Playwright, scratchpad script) over 9 page states × 360/768/1440 px: no horizontal scroll; grid 1/2/4 columns; 0 console errors/warnings; keyboard-only flow skip link → product → add → cart → increase → place order works at 1440 and 360 with visible focus, focus lands on 'Order placed'. Fixed: product-name links on cards and cart lines were 18–21 px tall on mobile (now min 44 px). Visual review: random picsum photos (lion, concert…) replaced with generated themed SVG illustrations (lib/placeholder-image.ts + test), matching the spec's 'generated placeholders' default; plan.md risk note updated. Results go into the README Testing section in T22.
 
 ## Delivery
-- [ ] **T20** [INFRA] Add `vercel.json` with an SPA rewrite (`/(.*)` → `/index.html`); `npm run build && npm run preview` deep-link check
+- [x] **T20** [INFRA] Add `vercel.json` with an SPA rewrite (`/(.*)` → `/index.html`); `npm run build && npm run preview` deep-link check
       Done when: opening `/products/<id>` directly in preview works.
+      Note: vercel.json = Vercel's documented Vite SPA rewrite (/(.*) → /index.html; static assets are served before rewrites). Preview check in Chrome: direct loads of /products/sagada-heirloom, /products?category=tea&q=green, /cart and an unknown path all render their page; refreshing /cart keeps the cart (AC-15). Note: vite preview already falls back to index.html, so the rewrite itself is only proven on Vercel (T24).
 - [ ] **T21** [DOCS] Take screenshots (listing, detail, cart, confirmation; desktop + mobile) into `docs/screenshots/`
       Done when: 6–8 PNGs are committed.
 - [ ] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
