@@ -26,8 +26,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T05** [BE] Rewrite `src/data/products.ts`: 15–18 products (≥3 coffee, ≥3 tea, ≥3 equipment; at least 2 out of stock overall), PHP prices, `getProducts()`, `getProductById(id)` — depends on T04 — covers BR-01, BR-02
       Done when: `products.test` (unique ids, counts, beverage fields present) passes.
       Note: 16 products (6 coffee, 5 tea, 5 equipment; 3 out of stock), seeded picsum images via one image() helper. Added sync findProduct()/getCatalogue() for the cart (BR-15). products.test.ts (8 tests). ProductList now imports Product from @/types and shows CATEGORY_LABELS/imageAlt so it still compiles.
-- [ ] **T06** [BE] [P] `src/lib/format.ts` `formatPrice` (en-PH / PHP) — covers BR-03, AC-01
+- [x] **T06** [BE] [P] `src/lib/format.ts` `formatPrice` (en-PH / PHP) — covers BR-03, AC-01
       Done when: `format.test` passes for 450, 1300, 1780 and 0.5.
+      Note: src/lib/format.ts (module-level en-PH/PHP Intl formatter, fixed 2 decimals) + format.test.ts (7 tests).
 - [ ] **T07** [BE] `src/lib/listing.ts`: `parseListingParams`, `toSearchParams`, `applyListing` — depends on T04 — covers BR-04 to BR-08, AC-03 to AC-07
       Done when: `listing.test` covers filter, trimmed/case-insensitive search, AND-combination, all 4 sorts with a stable tie, invalid params falling back, the 100-character cap and the round-trip.
 - [ ] **T08** [BE] `src/lib/cart.ts`: `addLine`, `setLineQuantity`, `removeLine`, `summarize`, `sanitizeLines`, `isPersistedCart` — depends on T04, T05 — covers BR-10 to BR-13, BR-15, BR-16, AC-10, AC-12, AC-14, AC-16
