@@ -3,6 +3,8 @@ import RootLayout from '@/routes/RootLayout'
 import NotFound from '@/routes/NotFound'
 import ProductList from '@/routes/list/ProductList'
 import { productListLoader, productListShouldRevalidate } from '@/routes/list/loader'
+import ProductDetail from '@/routes/detail/ProductDetail'
+import { productDetailLoader } from '@/routes/detail/loader'
 
 /** Route table, shared by the browser router and the route tests. */
 export const routes: RouteObject[] = [
@@ -18,6 +20,7 @@ export const routes: RouteObject[] = [
         shouldRevalidate: productListShouldRevalidate,
         Component: ProductList,
       },
+      { path: 'products/:productId', loader: productDetailLoader, Component: ProductDetail },
       { path: '*', Component: NotFound },
     ],
   },

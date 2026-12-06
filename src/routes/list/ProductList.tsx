@@ -54,7 +54,7 @@ export default function ProductList() {
               }
             />
           ) : (
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+            <ul aria-label="Products" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
               {visible.map((product) => (
                 <li key={product.id}>
                   <ProductCard product={product} />

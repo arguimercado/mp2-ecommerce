@@ -9,7 +9,7 @@ const catalogue = getCatalogue()
 
 /** Product names in the order the cards appear. */
 async function cardNames(): Promise<string[]> {
-  const list = await screen.findByRole('list')
+  const list = await screen.findByRole('list', { name: 'Products' })
   return within(list)
     .getAllByRole('heading', { level: 2 })
     .map((heading) => heading.textContent ?? '')
