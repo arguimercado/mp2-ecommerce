@@ -51,8 +51,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T12** [UI] `AddToCartButton` (store + Sonner toasts for added / limit-reached; disabled when out of stock) and `CartBadge` — depends on T10, T11 — covers AC-02, AC-10, AC-11, AC-12
       Done when: `AddToCartButton.test` passes.
       Note: AddToCartButton (visible 'Add to cart' + sr-only product name, so voice-control labels match), CartBadge (count in aria-label 'Cart, N items'; Badge hidden at 0). Toast wording centralised in components/cart-feedback.ts (notifyAddResult, LIMIT_MESSAGE, cartLabel). AddToCartButton.test.tsx (6 tests, real Toaster).
-- [ ] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
+- [x] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
       Done when: `RootLayout.test: badge hidden at 0, shows N` passes.
+      Note: RootLayout: 'Brew & Leaf' brand → /products, sticky header, CartBadge in a nav, skip-to-content link, <Toaster position=bottom-center/>. NotFound page (EmptyState h1 + Browse products) wired as the '*' route now (replaces the inline-styled <p>, which T18 also lists). RootLayout.test.tsx (4 tests).
 - [ ] **T14** [UI] `ProductCard` + `ListingToolbar` (ToggleGroup, Input, Select) — depends on T07, T12
       Done when: the components render in isolation; the build passes.
 - [ ] **T15** [UI] `ProductList` page: URL-driven params, typed loader data, responsive grid (1/2/3/4 columns), empty results + Clear filters, each card links to the detail page — depends on T14 — covers AC-01 to AC-07, AC-20
