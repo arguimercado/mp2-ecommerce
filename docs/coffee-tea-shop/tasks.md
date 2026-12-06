@@ -66,8 +66,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T17** [UI] `CartPage`: lines with `QuantityStepper` + Remove, summary card, empty state, Place order → `OrderConfirmation` view — depends on T10, T11 — covers AC-12, AC-13, AC-14, AC-17, AC-18
       Done when: `CartPage.test` passes (totals, the limit, decrease disabled at 1, remove, empty state, checkout, double checkout).
       Note: CartPage (line cards with QuantityStepper, line total, Remove [aria-label 'Remove <name>']; summary card with items, subtotal, Place order; empty state) and OrderConfirmation (reference, items, subtotal; focus moves to its h1). Increment toasts only on limit/unavailable. Cart route registered here (needed for route tests). CartPage.test.tsx (8 tests incl. same-tick double click).
-- [ ] **T18** [UI] Register the detail and cart routes in `router.tsx`; remove the inline-styled 404 element in favour of `NotFound` — depends on T13, T15–T17
+- [x] **T18** [UI] Register the detail and cart routes in `router.tsx`; remove the inline-styled 404 element in favour of `NotFound` — depends on T13, T15–T17
       Done when: `router.test: each path renders its page` passes.
+      Note: Detail and cart routes were registered in T16/T17 and the inline 404 replaced in T13; this task adds router.test.tsx (7 tests: /, /products, detail, unknown product, /cart, unknown path, shared layout) and HydrateFallback: AppLoading on the root route (React Router otherwise warns and renders nothing while first-load loaders run). A console-warning test for that was dropped: it passed even without the fallback (the warning isn't emitted under Vitest). Build: 521 kB JS / 167 kB gzip — over Vite's 500 kB notice, within the spec's load target; no code-splitting (not in plan).
 
 ## Verification
 - [ ] **T19** [TEST] Manual responsive and a11y pass at 360, 768, 1440 px on all pages: no horizontal scroll, tap targets ≥ 44 px, keyboard-only flow listing → detail → cart → order, visible focus; fix any findings — covers AC-19, AC-20
