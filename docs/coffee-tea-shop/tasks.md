@@ -79,8 +79,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T20** [INFRA] Add `vercel.json` with an SPA rewrite (`/(.*)` → `/index.html`); `npm run build && npm run preview` deep-link check
       Done when: opening `/products/<id>` directly in preview works.
       Note: vercel.json = Vercel's documented Vite SPA rewrite (/(.*) → /index.html; static assets are served before rewrites). Preview check in Chrome: direct loads of /products/sagada-heirloom, /products?category=tea&q=green, /cart and an unknown path all render their page; refreshing /cart keeps the cart (AC-15). Note: vite preview already falls back to index.html, so the rewrite itself is only proven on Vercel (T24).
-- [ ] **T21** [DOCS] Take screenshots (listing, detail, cart, confirmation; desktop + mobile) into `docs/screenshots/`
+- [x] **T21** [DOCS] Take screenshots (listing, detail, cart, confirmation; desktop + mobile) into `docs/screenshots/`
       Done when: 6–8 PNGs are committed.
+      Note: 8 PNGs in docs/screenshots/: listing, detail, cart, confirmation × desktop (1440×900) and mobile (390 px @2x, full page). Captured from the production build with Playwright + Chrome; ~1.4 MB total.
 - [ ] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
       Done when: a fresh clone following the README runs the app.
 - [ ] **T23** [INFRA] Create the GitHub repo, push `main`
