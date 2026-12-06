@@ -54,8 +54,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
       Done when: `RootLayout.test: badge hidden at 0, shows N` passes.
       Note: RootLayout: 'Brew & Leaf' brand → /products, sticky header, CartBadge in a nav, skip-to-content link, <Toaster position=bottom-center/>. NotFound page (EmptyState h1 + Browse products) wired as the '*' route now (replaces the inline-styled <p>, which T18 also lists). RootLayout.test.tsx (4 tests).
-- [ ] **T14** [UI] `ProductCard` + `ListingToolbar` (ToggleGroup, Input, Select) — depends on T07, T12
+- [x] **T14** [UI] `ProductCard` + `ListingToolbar` (ToggleGroup, Input, Select) — depends on T07, T12
       Done when: the components render in isolation; the build passes.
+      Note: ProductCard (title link carries ProductLinkState {listingSearch} so the detail page's Back link restores filters; image link aria-hidden duplicate) and ListingToolbar (search Input, single ToggleGroup in its own horizontal scroll strip, Select with popper content; all 44 px on mobile). lib/listing gained exported isCategoryFilter/isSortOption and readListingSearch (+2 tests).
 - [ ] **T15** [UI] `ProductList` page: URL-driven params, typed loader data, responsive grid (1/2/3/4 columns), empty results + Clear filters, each card links to the detail page — depends on T14 — covers AC-01 to AC-07, AC-20
       Done when: `ProductList.test` passes (render, out-of-stock, Tea filter, empty + clear, restore from URL).
 - [ ] **T16** [UI] `ProductDetail` page + `productDetailLoader` (null → not-found Alert), beverage-only fields, "Back to products" link, two-column/stacked layout — depends on T12 — covers AC-07, AC-08, AC-09

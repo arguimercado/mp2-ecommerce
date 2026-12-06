@@ -15,8 +15,24 @@ function isCategory(value: string): value is Category {
   return (CATEGORIES as readonly string[]).includes(value)
 }
 
-function isSortOption(value: string): value is SortOption {
+/** Type guard for values coming from the category toggle or the URL. */
+export function isCategoryFilter(value: string): value is CategoryFilter {
+  return value === 'all' || isCategory(value)
+}
+
+/** Type guard for values coming from the sort select or the URL. */
+export function isSortOption(value: string): value is SortOption {
   return (SORT_OPTIONS as readonly string[]).includes(value)
+}
+
+/**
+ * Reads the listing query string passed to the detail page in link state, so
+ * "Back to products" returns to the same filtered view (AC-07). Anything else → ''.
+ */
+export function readListingSearch(state: unknown): string {
+  if (typeof state !== 'object' || state === null || !('listingSearch' in state)) return ''
+  const { listingSearch } = state
+  return typeof listingSearch === 'string' && listingSearch.startsWith('?') ? listingSearch : ''
 }
 
 /**

@@ -34,3 +34,9 @@ export const DEFAULT_LISTING_PARAMS: Readonly<ListingParams> = {
   query: '',
   sort: 'featured',
 }
+
+/** Router link state from a listing card to a detail page (AC-07). */
+export interface ProductLinkState {
+  /** The listing's query string, e.g. "?category=tea&q=green". */
+  listingSearch: string
+}

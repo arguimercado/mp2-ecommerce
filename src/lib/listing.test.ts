@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { Product } from '@/types/product'
 import { DEFAULT_LISTING_PARAMS, type ListingParams } from '@/types/listing'
-import { applyListing, hasActiveFilters, parseListingParams, toSearchParams } from './listing'
+import {
+  applyListing,
+  hasActiveFilters,
+  isCategoryFilter,
+  isSortOption,
+  parseListingParams,
+  readListingSearch,
+  toSearchParams,
+} from './listing'
 
 const base = { image: '/x.jpg', imageAlt: 'x', shortDescription: 's', description: 'd', packSize: '1', inStock: true }
 
@@ -100,5 +108,24 @@ describe('hasActiveFilters', () => {
     expect(hasActiveFilters(params({ category: 'coffee' }))).toBe(true)
     expect(hasActiveFilters(params({ query: 'x' }))).toBe(true)
     expect(hasActiveFilters(params({ sort: 'name-asc' }))).toBe(true)
+  })
+})
+
+describe('type guards and link state', () => {
+  it('recognises valid category filters and sort options', () => {
+    expect(['all', 'coffee', 'tea', 'equipment'].every(isCategoryFilter)).toBe(true)
+    expect(isCategoryFilter('')).toBe(false)
+    expect(isCategoryFilter('Coffee')).toBe(false)
+    expect(isSortOption('price-asc')).toBe(true)
+    expect(isSortOption('cheapest')).toBe(false)
+  })
+
+  it('reads the listing query string from link state, ignoring anything else', () => {
+    expect(readListingSearch({ listingSearch: '?category=tea' })).toBe('?category=tea')
+    expect(readListingSearch({ listingSearch: '' })).toBe('')
+    expect(readListingSearch({ listingSearch: 'https://evil.example' })).toBe('')
+    expect(readListingSearch({ listingSearch: 42 })).toBe('')
+    expect(readListingSearch(null)).toBe('')
+    expect(readListingSearch(undefined)).toBe('')
   })
 })
