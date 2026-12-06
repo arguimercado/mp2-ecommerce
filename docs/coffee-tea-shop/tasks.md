@@ -20,8 +20,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
       Note: zustand 5.1.0. CLI generated input, select, toggle, toggle-group, sonner, separator, alert, and pulled in `sonner`. `next-themes` (also added by the CLI) was removed as it is not in the plan; `ui/sonner.tsx` no longer calls `useTheme` and uses Sonner's default light theme, matching the app (no `.dark` class is ever applied).
 
 ## Types, data & pure logic
-- [ ] **T04** [BE] Add `src/types/{product,cart,listing}.ts` with the interfaces, unions, `CATEGORY_LABELS`, `MAX_QUANTITY_PER_LINE` and `isBeverage` — covers BR-01, BR-02, BR-12
+- [x] **T04** [BE] Add `src/types/{product,cart,listing}.ts` with the interfaces, unions, `CATEGORY_LABELS`, `MAX_QUANTITY_PER_LINE` and `isBeverage` — covers BR-01, BR-02, BR-12
       Done when: the files compile; `types.test: isBeverage narrows correctly` passes.
+      Note: src/types/{product,cart,listing}.ts + types.test.ts (4 tests). Also added CATEGORIES, MIN_QUANTITY_PER_LINE, PersistedCart, SORT_OPTIONS/SORT_LABELS, MAX_SEARCH_LENGTH, DEFAULT_LISTING_PARAMS as single sources for later tasks.
 - [ ] **T05** [BE] Rewrite `src/data/products.ts`: 15–18 products (≥3 coffee, ≥3 tea, ≥3 equipment; at least 2 out of stock overall), PHP prices, `getProducts()`, `getProductById(id)` — depends on T04 — covers BR-01, BR-02
       Done when: `products.test` (unique ids, counts, beverage fields present) passes.
 - [ ] **T06** [BE] [P] `src/lib/format.ts` `formatPrice` (en-PH / PHP) — covers BR-03, AC-01
