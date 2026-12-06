@@ -1,4 +1,5 @@
 import type { Product } from '@/types/product'
+
 import {
   MAX_QUANTITY_PER_LINE,
   MIN_QUANTITY_PER_LINE,
@@ -29,6 +30,7 @@ export function clampQuantity(quantity: number): number {
  * already in cart → quantity + 1; otherwise a new line with quantity 1.
  */
 export function addLine(lines: readonly CartLine[], product: Product): AddLineOutcome {
+  
   if (!product.inStock) return { lines: [...lines], result: 'unavailable' }
 
   const existing = lines.find((line) => line.productId === product.id)
