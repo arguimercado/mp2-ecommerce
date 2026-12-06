@@ -1,18 +1,26 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { Navigate, createBrowserRouter, type RouteObject } from 'react-router-dom'
 import RootLayout from '@/routes/RootLayout'
 import NotFound from '@/routes/NotFound'
 import ProductList from '@/routes/list/ProductList'
-import { productListLoader } from '@/routes/list/loader'
+import { productListLoader, productListShouldRevalidate } from '@/routes/list/loader'
 
-export const router = createBrowserRouter([
+/** Route table, shared by the browser router and the route tests. */
+export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
     children: [
       // Product list is the default page.
       { index: true, element: <Navigate to="/products" replace /> },
-      { path: 'products', loader: productListLoader, Component: ProductList },
+      {
+        path: 'products',
+        loader: productListLoader,
+        shouldRevalidate: productListShouldRevalidate,
+        Component: ProductList,
+      },
       { path: '*', Component: NotFound },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes)

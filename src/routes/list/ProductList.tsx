@@ -1,52 +1,68 @@
-import { useLoaderData } from 'react-router-dom'
-import { ShoppingCart } from 'lucide-react'
-import { CATEGORY_LABELS, type Product } from '@/types/product'
-import { Badge } from '@/components/ui/badge'
+import { useMemo } from 'react'
+import { useLoaderData, useSearchParams } from 'react-router-dom'
+import { PackageOpen, SearchX } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
+import { ListingToolbar } from '@/components/ListingToolbar'
+import { ProductCard } from '@/components/ProductCard'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-
-const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+import { applyListing, hasActiveFilters, parseListingParams, toSearchParams } from '@/lib/listing'
+import { TAP_TARGET } from '@/lib/tap-target'
+import type { ListingParams } from '@/types/listing'
+import type { productListLoader } from './loader'
 
 export default function ProductList() {
-  const { products } = useLoaderData() as { products: Product[] }
+  const { products } = useLoaderData<typeof productListLoader>()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  // Filter, search and sort live in the URL so reload, Back and shared links restore them (BR-08).
+  const params = useMemo(() => parseListingParams(searchParams), [searchParams])
+  const visible = useMemo(() => applyListing(products, params), [products, params])
+
+  // `replace` keeps typing and filter changes from piling up history entries;
+  // the current settings are still in the URL when coming Back from a detail page.
+  const updateParams = (next: ListingParams) => setSearchParams(toSearchParams(next), { replace: true })
+  const clearFilters = () => setSearchParams(new URLSearchParams(), { replace: true })
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="mb-6 text-3xl font-semibold tracking-tight">Products</h1>
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mb-6 flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Coffee, tea &amp; brewing gear</h1>
+        <p className="text-muted-foreground">Specialty beans, loose-leaf teas and the tools to brew them.</p>
+      </div>
 
       {products.length === 0 ? (
-        <p className="text-muted-foreground">No products available.</p>
+        <EmptyState icon={PackageOpen} title="No products available" description="Please check back soon." />
       ) : (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <li key={product.id}>
-              <Card className="h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg">
-                <img
-                  src={product.image}
-                  alt={product.imageAlt}
-                  loading="lazy"
-                  className="aspect-4/3 w-full object-cover"
-                />
-                <CardHeader>
-                  <CardDescription className="flex items-center justify-between">
-                    <span className="text-xs uppercase tracking-wide">{CATEGORY_LABELS[product.category]}</span>
-                    {!product.inStock && <Badge variant="destructive">Out of stock</Badge>}
-                  </CardDescription>
-                  <CardTitle className="text-lg">{product.name}</CardTitle>
-                </CardHeader>
-                <CardContent className="mt-auto">
-                  <span className="text-xl font-semibold">{currency.format(product.price)}</span>
-                </CardContent>
-                <CardFooter>
-                  <Button className="w-full" disabled={!product.inStock}>
-                    <ShoppingCart />
-                    Add to cart
+        <>
+          <ListingToolbar params={params} onChange={updateParams} />
+
+          <p className="mt-4 mb-4 text-sm text-muted-foreground" role="status" aria-live="polite">
+            {visible.length === 1 ? 'Showing 1 product' : `Showing ${visible.length} products`}
+          </p>
+
+          {visible.length === 0 ? (
+            <EmptyState
+              icon={SearchX}
+              title="No products match your filters"
+              description="Try a different search or category."
+              action={
+                hasActiveFilters(params) && (
+                  <Button variant="outline" className={TAP_TARGET} onClick={clearFilters}>
+                    Clear filters
                   </Button>
-                </CardFooter>
-              </Card>
-            </li>
-          ))}
-        </ul>
+                )
+              }
+            />
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+              {visible.map((product) => (
+                <li key={product.id}>
+                  <ProductCard product={product} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
     </section>
   )

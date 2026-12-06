@@ -19,8 +19,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Card className="h-full gap-0 pt-0 transition-shadow hover:shadow-md">
-      {/* Duplicate link for the image is hidden from assistive tech; the title is the real link. */}
-      <Link to={to} state={linkState} tabIndex={-1} aria-hidden="true">
+      {/* Image link is skipped in the tab order (the title link is the keyboard target) but keeps its alt text. */}
+      <Link to={to} state={linkState} tabIndex={-1}>
         <ProductImage src={product.image} alt={product.imageAlt} className="aspect-4/3 w-full" />
       </Link>
 
