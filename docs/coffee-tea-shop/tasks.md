@@ -1,0 +1,71 @@
+# Coffee & Tea Shop (MP2) — Tasks
+
+Spec: ./spec.md · Plan: ./plan.md · Last updated: 2026-12-06
+
+Tags: `[INFRA]` setup/tooling · `[BE]` types, data, logic, store (no backend in this project) · `[UI]` pages/components · `[TEST]` · `[DOCS]` · `[P]` = can run in parallel with the previous task.
+Every task is one commit. A task is "done" only when `npm run typecheck`, `npm run lint` and `npm test` all pass.
+
+## Setup
+- [x] **T00** [INFRA] `git init`, `.gitignore` check (node_modules, dist, .env*), initial commit of the existing scaffold
+      Done when: `git log` shows the baseline commit.
+      Note: repo initialised on `main`; `.gitignore` gained `.env`, `.env.*` (keeps `.env.example`) and `.vercel`.
+- [ ] **T01** [INFRA] Turn on `"strict": true` in `tsconfig.app.json`; set `@typescript-eslint/no-explicit-any: 'error'` explicitly; add scripts `typecheck` (`tsc -b --noEmit`) and `check:any` (grep for `: any`/`as any`/`<any>` in `src`, failing on any match)
+      Done when: all three commands pass on the existing code.
+- [ ] **T02** [INFRA] Install Vitest, jsdom and Testing Library (react, user-event, jest-dom); add the `test` config in `vite.config.ts`, `src/test/setup.ts` and the `test` script; write a smoke test
+      Done when: `npm test` runs and passes.
+- [ ] **T03** [INFRA] [P] Install `zustand`; add shadcn components `input select toggle-group sonner separator alert` through the CLI
+      Done when: the build passes and the new files are in `src/components/ui/`.
+
+## Types, data & pure logic
+- [ ] **T04** [BE] Add `src/types/{product,cart,listing}.ts` with the interfaces, unions, `CATEGORY_LABELS`, `MAX_QUANTITY_PER_LINE` and `isBeverage` — covers BR-01, BR-02, BR-12
+      Done when: the files compile; `types.test: isBeverage narrows correctly` passes.
+- [ ] **T05** [BE] Rewrite `src/data/products.ts`: 15–18 products (≥3 coffee, ≥3 tea, ≥3 equipment; at least 2 out of stock overall), PHP prices, `getProducts()`, `getProductById(id)` — depends on T04 — covers BR-01, BR-02
+      Done when: `products.test` (unique ids, counts, beverage fields present) passes.
+- [ ] **T06** [BE] [P] `src/lib/format.ts` `formatPrice` (en-PH / PHP) — covers BR-03, AC-01
+      Done when: `format.test` passes for 450, 1300, 1780 and 0.5.
+- [ ] **T07** [BE] `src/lib/listing.ts`: `parseListingParams`, `toSearchParams`, `applyListing` — depends on T04 — covers BR-04 to BR-08, AC-03 to AC-07
+      Done when: `listing.test` covers filter, trimmed/case-insensitive search, AND-combination, all 4 sorts with a stable tie, invalid params falling back, the 100-character cap and the round-trip.
+- [ ] **T08** [BE] `src/lib/cart.ts`: `addLine`, `setLineQuantity`, `removeLine`, `summarize`, `sanitizeLines`, `isPersistedCart` — depends on T04, T05 — covers BR-10 to BR-13, BR-15, BR-16, AC-10, AC-12, AC-14, AC-16
+      Done when: `cart.test` passes, including 650×2 + 480×1 = 1780 / 3 items and the corrupt, unknown and out-of-stock inputs.
+- [ ] **T09** [BE] [P] `src/lib/order.ts` `createOrderReference` — covers BR-18
+      Done when: `order.test` (format `BL-XXXXXX`, unique across 1,000 calls with a shared set) passes.
+
+## State
+- [ ] **T10** [BE] `src/store/cart.ts`: `useCartStore` with `persist` (key `brew-leaf-cart`, v1, `partialize`, validating `merge`), actions `addItem/increment/decrement/remove/checkout/clear`, and selector hooks `useCartItemCount` and `useCartSummary` — depends on T08, T09 — covers BR-11 to BR-18, AC-15, AC-16, AC-18
+      Done when: `cartStore.test` passes: rehydrate from localStorage, corrupt data gives an empty cart, checkout on an empty cart returns `null`, checkout clears the lines, and the store works when localStorage throws.
+
+## UI
+- [ ] **T11** [UI] Shared components: `Price`, `ProductImage` (onError placeholder), `EmptyState`, `QuantityStepper` — depends on T06
+      Done when: `ProductImage.test: falls back on error` passes.
+- [ ] **T12** [UI] `AddToCartButton` (store + Sonner toasts for added / limit-reached; disabled when out of stock) and `CartBadge` — depends on T10, T11 — covers AC-02, AC-10, AC-11, AC-12
+      Done when: `AddToCartButton.test` passes.
+- [ ] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
+      Done when: `RootLayout.test: badge hidden at 0, shows N` passes.
+- [ ] **T14** [UI] `ProductCard` + `ListingToolbar` (ToggleGroup, Input, Select) — depends on T07, T12
+      Done when: the components render in isolation; the build passes.
+- [ ] **T15** [UI] `ProductList` page: URL-driven params, typed loader data, responsive grid (1/2/3/4 columns), empty results + Clear filters, each card links to the detail page — depends on T14 — covers AC-01 to AC-07, AC-20
+      Done when: `ProductList.test` passes (render, out-of-stock, Tea filter, empty + clear, restore from URL).
+- [ ] **T16** [UI] `ProductDetail` page + `productDetailLoader` (null → not-found Alert), beverage-only fields, "Back to products" link, two-column/stacked layout — depends on T12 — covers AC-07, AC-08, AC-09
+      Done when: `ProductDetail.test` passes (beverage, equipment, unknown id).
+- [ ] **T17** [UI] `CartPage`: lines with `QuantityStepper` + Remove, summary card, empty state, Place order → `OrderConfirmation` view — depends on T10, T11 — covers AC-12, AC-13, AC-14, AC-17, AC-18
+      Done when: `CartPage.test` passes (totals, the limit, decrease disabled at 1, remove, empty state, checkout, double checkout).
+- [ ] **T18** [UI] Register the detail and cart routes in `router.tsx`; remove the inline-styled 404 element in favour of `NotFound` — depends on T13, T15–T17
+      Done when: `router.test: each path renders its page` passes.
+
+## Verification
+- [ ] **T19** [TEST] Manual responsive and a11y pass at 360, 768, 1440 px on all pages: no horizontal scroll, tap targets ≥ 44 px, keyboard-only flow listing → detail → cart → order, visible focus; fix any findings — covers AC-19, AC-20
+      Done when: the checklist is ticked in the README "Testing" section.
+
+## Delivery
+- [ ] **T20** [INFRA] Add `vercel.json` with an SPA rewrite (`/(.*)` → `/index.html`); `npm run build && npm run preview` deep-link check
+      Done when: opening `/products/<id>` directly in preview works.
+- [ ] **T21** [DOCS] Take screenshots (listing, detail, cart, confirmation; desktop + mobile) into `docs/screenshots/`
+      Done when: 6–8 PNGs are committed.
+- [ ] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
+      Done when: a fresh clone following the README runs the app.
+- [ ] **T23** [INFRA] Create the GitHub repo, push `main`
+      Done when: the repo is public and the README renders with images.
+- [ ] **T24** [INFRA] (Stretch) Import into Vercel, deploy, add the live URL to the README, push — depends on T20, T23
+      Done when: the live URL loads all 3 pages, including direct deep links and a refresh on `/cart`.
+- [ ] **T25** [TEST] Final Definition of Done audit: run `typecheck`, `lint`, `check:any`, `test`, `build`; tick every box in spec.md's DoD checklist
+      Done when: every box is a genuine "yes".
