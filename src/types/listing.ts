@@ -21,7 +21,10 @@ export const MAX_SEARCH_LENGTH = 100
 /** The listing's view settings, kept in the URL query string (BR-08). */
 export interface ListingParams {
   category: CategoryFilter
-  /** Trimmed search text; empty string means "no search" (BR-05). */
+  /**
+   * Search text as typed (max MAX_SEARCH_LENGTH chars). Matching ignores case and
+   * surrounding spaces; blank text means "no search" (BR-05).
+   */
   query: string
   sort: SortOption
 }
