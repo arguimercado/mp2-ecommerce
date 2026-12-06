@@ -9,8 +9,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T00** [INFRA] `git init`, `.gitignore` check (node_modules, dist, .env*), initial commit of the existing scaffold
       Done when: `git log` shows the baseline commit.
       Note: repo initialised on `main`; `.gitignore` gained `.env`, `.env.*` (keeps `.env.example`) and `.vercel`.
-- [ ] **T01** [INFRA] Turn on `"strict": true` in `tsconfig.app.json`; set `@typescript-eslint/no-explicit-any: 'error'` explicitly; add scripts `typecheck` (`tsc -b --noEmit`) and `check:any` (grep for `: any`/`as any`/`<any>` in `src`, failing on any match)
+- [x] **T01** [INFRA] Turn on `"strict": true` in `tsconfig.app.json`; set `@typescript-eslint/no-explicit-any: 'error'` explicitly; add scripts `typecheck` (`tsc -b --noEmit`) and `check:any` (grep for `: any`/`as any`/`<any>` in `src`, failing on any match)
       Done when: all three commands pass on the existing code.
+      Note: strict on in both tsconfigs; also `ban-ts-comment: error`. `check:any` is `scripts/check-any.mjs` (Node, cross-platform instead of grep; also flags `@ts-ignore`/`@ts-nocheck`), verified with a failing probe. `typecheck` is `tsc -b` (both projects are already `noEmit`). Removed the unused `navLinkClass`/`cn` from RootLayout, which was failing tsc and lint.
 - [ ] **T02** [INFRA] Install Vitest, jsdom and Testing Library (react, user-event, jest-dom); add the `test` config in `vite.config.ts`, `src/test/setup.ts` and the `test` script; write a smoke test
       Done when: `npm test` runs and passes.
 - [ ] **T03** [INFRA] [P] Install `zustand`; add shadcn components `input select toggle-group sonner separator alert` through the CLI

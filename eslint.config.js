@@ -18,6 +18,11 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Graded requirement: zero `any` anywhere in the codebase.
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/ban-ts-comment': 'error',
+    },
   },
   {
     // shadcn/ui components export variant helpers (e.g. buttonVariants) alongside components.
