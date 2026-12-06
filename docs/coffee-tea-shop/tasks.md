@@ -40,8 +40,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
       Note: src/lib/order.ts + order.test.ts (3 tests). Random source injectable (defaults to Math.random) so the collision-retry path is tested deterministically.
 
 ## State
-- [ ] **T10** [BE] `src/store/cart.ts`: `useCartStore` with `persist` (key `brew-leaf-cart`, v1, `partialize`, validating `merge`), actions `addItem/increment/decrement/remove/checkout/clear`, and selector hooks `useCartItemCount` and `useCartSummary` — depends on T08, T09 — covers BR-11 to BR-18, AC-15, AC-16, AC-18
+- [x] **T10** [BE] `src/store/cart.ts`: `useCartStore` with `persist` (key `brew-leaf-cart`, v1, `partialize`, validating `merge`), actions `addItem/increment/decrement/remove/checkout/clear`, and selector hooks `useCartItemCount` and `useCartSummary` — depends on T08, T09 — covers BR-11 to BR-18, AC-15, AC-16, AC-18
       Done when: `cartStore.test` passes: rehydrate from localStorage, corrupt data gives an empty cart, checkout on an empty cart returns `null`, checkout clears the lines, and the store works when localStorage throws.
+      Note: src/store/cart.ts + cart.test.ts (19 tests). Hydration is synchronous (localStorage), so no empty-cart flash. Added a never-throwing localStorage wrapper (Zustand lets setItem errors escape from actions), and migrate() → empty cart so older formats are discarded without console.error. restoreCart() is the validating merge. Hooks: useCartItemCount, useCartSummary (memoised on lines).
 
 ## UI
 - [ ] **T11** [UI] Shared components: `Price`, `ProductImage` (onError placeholder), `EmptyState`, `QuantityStepper` — depends on T06
