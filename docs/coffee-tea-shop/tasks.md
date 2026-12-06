@@ -15,8 +15,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T02** [INFRA] Install Vitest, jsdom and Testing Library (react, user-event, jest-dom); add the `test` config in `vite.config.ts`, `src/test/setup.ts` and the `test` script; write a smoke test
       Done when: `npm test` runs and passes.
       Note: Vitest 5.1.2 (supports Vite 8), globals off, so setup.ts runs RTL `cleanup()` + `localStorage.clear()` after each test. Scripts `test` / `test:watch`. `src/test/smoke.test.tsx` passes (2 tests). Replaced `__dirname` with `import.meta.dirname` in vite.config.ts (Vite warning).
-- [ ] **T03** [INFRA] [P] Install `zustand`; add shadcn components `input select toggle-group sonner separator alert` through the CLI
+- [x] **T03** [INFRA] [P] Install `zustand`; add shadcn components `input select toggle-group sonner separator alert` through the CLI
       Done when: the build passes and the new files are in `src/components/ui/`.
+      Note: zustand 5.1.0. CLI generated input, select, toggle, toggle-group, sonner, separator, alert, and pulled in `sonner` + `next-themes` (used by the generated Toaster; with no ThemeProvider it falls back to "system").
 
 ## Types, data & pure logic
 - [ ] **T04** [BE] Add `src/types/{product,cart,listing}.ts` with the interfaces, unions, `CATEGORY_LABELS`, `MAX_QUANTITY_PER_LINE` and `isBeverage` — covers BR-01, BR-02, BR-12
