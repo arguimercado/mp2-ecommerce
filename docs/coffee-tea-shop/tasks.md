@@ -82,8 +82,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T21** [DOCS] Take screenshots (listing, detail, cart, confirmation; desktop + mobile) into `docs/screenshots/`
       Done when: 6–8 PNGs are committed.
       Note: 8 PNGs in docs/screenshots/: listing, detail, cart, confirmation × desktop (1440×900) and mobile (390 px @2x, full page). Captured from the production build with Playwright + Chrome; ~1.4 MB total.
-- [ ] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
+- [x] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
       Done when: a fresh clone following the README runs the app.
+      Note: README rewritten for graders: overview, features, stack, setup (Node 22.12+ because Vitest requires it), scripts, 8 screenshots, structure, design notes, Testing (incl. T19 checklist), DoD checklist (Vercel item open until T24). Verified by a fresh `git clone` → npm ci → build, test (139), lint, check:any, and `vite` dev server serving /products. Not-found screens use the EmptyState card, so shadcn Alert (installed in T03) is unused and not claimed.
 - [ ] **T23** [INFRA] Create the GitHub repo, push `main`
       Done when: the repo is public and the README renders with images.
 - [ ] **T24** [INFRA] (Stretch) Import into Vercel, deploy, add the live URL to the README, push — depends on T20, T23
