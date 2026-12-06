@@ -63,8 +63,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T16** [UI] `ProductDetail` page + `productDetailLoader` (null → not-found Alert), beverage-only fields, "Back to products" link, two-column/stacked layout — depends on T12 — covers AC-07, AC-08, AC-09
       Done when: `ProductDetail.test` passes (beverage, equipment, unknown id).
       Note: ProductDetail + productDetailLoader (null → EmptyState 'Product not found' h1). Two-column from md, stacked on mobile; In stock / Out of stock badge text; origin + tasting notes only when isBeverage. 'Back to products' uses readListingSearch(location.state) to restore filters. Detail route registered here (needed for route tests). Product grid now aria-label='Products' (fixes T15 test picking up the tasting-notes list). ProductDetail.test.tsx (7 tests).
-- [ ] **T17** [UI] `CartPage`: lines with `QuantityStepper` + Remove, summary card, empty state, Place order → `OrderConfirmation` view — depends on T10, T11 — covers AC-12, AC-13, AC-14, AC-17, AC-18
+- [x] **T17** [UI] `CartPage`: lines with `QuantityStepper` + Remove, summary card, empty state, Place order → `OrderConfirmation` view — depends on T10, T11 — covers AC-12, AC-13, AC-14, AC-17, AC-18
       Done when: `CartPage.test` passes (totals, the limit, decrease disabled at 1, remove, empty state, checkout, double checkout).
+      Note: CartPage (line cards with QuantityStepper, line total, Remove [aria-label 'Remove <name>']; summary card with items, subtotal, Place order; empty state) and OrderConfirmation (reference, items, subtotal; focus moves to its h1). Increment toasts only on limit/unavailable. Cart route registered here (needed for route tests). CartPage.test.tsx (8 tests incl. same-tick double click).
 - [ ] **T18** [UI] Register the detail and cart routes in `router.tsx`; remove the inline-styled 404 element in favour of `NotFound` — depends on T13, T15–T17
       Done when: `router.test: each path renders its page` passes.
 

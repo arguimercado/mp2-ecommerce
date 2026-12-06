@@ -5,6 +5,7 @@ import ProductList from '@/routes/list/ProductList'
 import { productListLoader, productListShouldRevalidate } from '@/routes/list/loader'
 import ProductDetail from '@/routes/detail/ProductDetail'
 import { productDetailLoader } from '@/routes/detail/loader'
+import CartPage from '@/routes/cart/CartPage'
 
 /** Route table, shared by the browser router and the route tests. */
 export const routes: RouteObject[] = [
@@ -21,6 +22,7 @@ export const routes: RouteObject[] = [
         Component: ProductList,
       },
       { path: 'products/:productId', loader: productDetailLoader, Component: ProductDetail },
+      { path: 'cart', Component: CartPage },
       { path: '*', Component: NotFound },
     ],
   },
