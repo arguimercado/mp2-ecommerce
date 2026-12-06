@@ -45,8 +45,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
       Note: src/store/cart.ts + cart.test.ts (19 tests). Hydration is synchronous (localStorage), so no empty-cart flash. Added a never-throwing localStorage wrapper (Zustand lets setItem errors escape from actions), and migrate() → empty cart so older formats are discarded without console.error. restoreCart() is the validating merge. Hooks: useCartItemCount, useCartSummary (memoised on lines).
 
 ## UI
-- [ ] **T11** [UI] Shared components: `Price`, `ProductImage` (onError placeholder), `EmptyState`, `QuantityStepper` — depends on T06
+- [x] **T11** [UI] Shared components: `Price`, `ProductImage` (onError placeholder), `EmptyState`, `QuantityStepper` — depends on T06
       Done when: `ProductImage.test: falls back on error` passes.
+      Note: components Price, ProductImage (placeholder keeps alt + size; retries on new src without an effect), EmptyState (Card-based, optional h1), QuantityStepper (decrease disabled at 1, increase stays enabled at 10). lib/tap-target.ts holds the 44 px mobile min-size classes (radix-nova controls are 28–36 px). Tests: ProductImage (3), QuantityStepper (2).
 - [ ] **T12** [UI] `AddToCartButton` (store + Sonner toasts for added / limit-reached; disabled when out of stock) and `CartBadge` — depends on T10, T11 — covers AC-02, AC-10, AC-11, AC-12
       Done when: `AddToCartButton.test` passes.
 - [ ] **T13** [UI] `RootLayout`: "Brew & Leaf" brand, `CartBadge` with the aria-label, `<Toaster />`, responsive header; `NotFound` route — depends on T12 — covers AC-10, AC-18, BR-14
