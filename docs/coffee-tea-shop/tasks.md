@@ -23,8 +23,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T04** [BE] Add `src/types/{product,cart,listing}.ts` with the interfaces, unions, `CATEGORY_LABELS`, `MAX_QUANTITY_PER_LINE` and `isBeverage` — covers BR-01, BR-02, BR-12
       Done when: the files compile; `types.test: isBeverage narrows correctly` passes.
       Note: src/types/{product,cart,listing}.ts + types.test.ts (4 tests). Also added CATEGORIES, MIN_QUANTITY_PER_LINE, PersistedCart, SORT_OPTIONS/SORT_LABELS, MAX_SEARCH_LENGTH, DEFAULT_LISTING_PARAMS as single sources for later tasks.
-- [ ] **T05** [BE] Rewrite `src/data/products.ts`: 15–18 products (≥3 coffee, ≥3 tea, ≥3 equipment; at least 2 out of stock overall), PHP prices, `getProducts()`, `getProductById(id)` — depends on T04 — covers BR-01, BR-02
+- [x] **T05** [BE] Rewrite `src/data/products.ts`: 15–18 products (≥3 coffee, ≥3 tea, ≥3 equipment; at least 2 out of stock overall), PHP prices, `getProducts()`, `getProductById(id)` — depends on T04 — covers BR-01, BR-02
       Done when: `products.test` (unique ids, counts, beverage fields present) passes.
+      Note: 16 products (6 coffee, 5 tea, 5 equipment; 3 out of stock), seeded picsum images via one image() helper. Added sync findProduct()/getCatalogue() for the cart (BR-15). products.test.ts (8 tests). ProductList now imports Product from @/types and shows CATEGORY_LABELS/imageAlt so it still compiles.
 - [ ] **T06** [BE] [P] `src/lib/format.ts` `formatPrice` (en-PH / PHP) — covers BR-03, AC-01
       Done when: `format.test` passes for 450, 1300, 1780 and 0.5.
 - [ ] **T07** [BE] `src/lib/listing.ts`: `parseListingParams`, `toSearchParams`, `applyListing` — depends on T04 — covers BR-04 to BR-08, AC-03 to AC-07

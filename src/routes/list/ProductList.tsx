@@ -1,6 +1,6 @@
 import { useLoaderData } from 'react-router-dom'
 import { ShoppingCart } from 'lucide-react'
-import type { Product } from '@/data/products'
+import { CATEGORY_LABELS, type Product } from '@/types/product'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -23,13 +23,13 @@ export default function ProductList() {
               <Card className="h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg">
                 <img
                   src={product.image}
-                  alt={product.name}
+                  alt={product.imageAlt}
                   loading="lazy"
                   className="aspect-4/3 w-full object-cover"
                 />
                 <CardHeader>
                   <CardDescription className="flex items-center justify-between">
-                    <span className="text-xs uppercase tracking-wide">{product.category}</span>
+                    <span className="text-xs uppercase tracking-wide">{CATEGORY_LABELS[product.category]}</span>
                     {!product.inStock && <Badge variant="destructive">Out of stock</Badge>}
                   </CardDescription>
                   <CardTitle className="text-lg">{product.name}</CardTitle>
