@@ -85,8 +85,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T22** [DOCS] Rewrite `README.md`: overview, tech stack, features, setup (`npm install`, `npm run dev`, `npm test`, `npm run build`), project structure, screenshots, Definition of Done checklist, testing notes — depends on T21
       Done when: a fresh clone following the README runs the app.
       Note: README rewritten for graders: overview, features, stack, setup (Node 22.12+ because Vitest requires it), scripts, 8 screenshots, structure, design notes, Testing (incl. T19 checklist), DoD checklist (Vercel item open until T24). Verified by a fresh `git clone` → npm ci → build, test (139), lint, check:any, and `vite` dev server serving /products. Not-found screens use the EmptyState card, so shadcn Alert (installed in T03) is unused and not claimed.
-- [ ] **T23** [INFRA] Create the GitHub repo, push `main`
+- [x] **T23** [INFRA] Create the GitHub repo, push `main`
       Done when: the repo is public and the README renders with images.
+      Note: Pushed main to https://github.com/arguimercado/mp2-ecommerce (empty repo created by the owner; gh CLI not installed). README restructured to the MP2 template and author added before the push.
 - [ ] **T24** [INFRA] (Stretch) Import into Vercel, deploy, add the live URL to the README, push — depends on T20, T23
       Done when: the live URL loads all 3 pages, including direct deep links and a refresh on `/cart`.
 - [ ] **T25** [TEST] Final Definition of Done audit: run `typecheck`, `lint`, `check:any`, `test`, `build`; tick every box in spec.md's DoD checklist
