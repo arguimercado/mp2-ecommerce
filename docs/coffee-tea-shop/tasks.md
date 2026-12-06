@@ -32,8 +32,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
 - [x] **T07** [BE] `src/lib/listing.ts`: `parseListingParams`, `toSearchParams`, `applyListing` — depends on T04 — covers BR-04 to BR-08, AC-03 to AC-07
       Done when: `listing.test` covers filter, trimmed/case-insensitive search, AND-combination, all 4 sorts with a stable tie, invalid params falling back, the 100-character cap and the round-trip.
       Note: src/lib/listing.ts + listing.test.ts (15 tests). URL keys category/q/sort. Query kept as typed (capped at 100) and trimmed only when matching, so the search box can hold spaces mid-typing; plan said 'trimmed' on parse, behaviour per BR-05 is unchanged. Added hasActiveFilters() for the Clear filters action (T15).
-- [ ] **T08** [BE] `src/lib/cart.ts`: `addLine`, `setLineQuantity`, `removeLine`, `summarize`, `sanitizeLines`, `isPersistedCart` — depends on T04, T05 — covers BR-10 to BR-13, BR-15, BR-16, AC-10, AC-12, AC-14, AC-16
+- [x] **T08** [BE] `src/lib/cart.ts`: `addLine`, `setLineQuantity`, `removeLine`, `summarize`, `sanitizeLines`, `isPersistedCart` — depends on T04, T05 — covers BR-10 to BR-13, BR-15, BR-16, AC-10, AC-12, AC-14, AC-16
       Done when: `cart.test` passes, including 650×2 + 480×1 = 1780 / 3 items and the corrupt, unknown and out-of-stock inputs.
+      Note: src/lib/cart.ts + cart.test.ts (26 tests). Functions take a ProductLookup (id → Product|null) instead of a catalogue array, so tests use fixtures. sanitizeLines takes already-guarded CartLine[] (isPersistedCart runs first); added clampQuantity helper.
 - [ ] **T09** [BE] [P] `src/lib/order.ts` `createOrderReference` — covers BR-18
       Done when: `order.test` (format `BL-XXXXXX`, unique across 1,000 calls with a shared set) passes.
 
