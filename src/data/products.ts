@@ -1,7 +1,5 @@
+import { placeholderImage } from '@/lib/placeholder-image'
 import type { Product } from '@/types/product'
-
-/** Seeded placeholder photo; swap for real product shots by changing this one function. */
-const image = (seed: string): string => `https://picsum.photos/seed/brewleaf-${seed}/800/600`
 
 /**
  * Bundled catalogue (BR-01, BR-02). Order here is the "Featured" sort order (BR-07).
@@ -14,7 +12,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Benguet Arabica',
     category: 'coffee',
     price: 480,
-    image: image('benguet'),
+    image: placeholderImage('coffee', 0),
     imageAlt: 'Bag of Benguet Arabica whole coffee beans',
     shortDescription: 'Highland Arabica with a gentle, chocolatey sweetness.',
     description:
@@ -29,7 +27,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Batangas Barako',
     category: 'coffee',
     price: 420,
-    image: image('barako'),
+    image: placeholderImage('coffee', 1),
     imageAlt: 'Dark-roasted Batangas Barako coffee beans',
     shortDescription: 'Bold, smoky Liberica — the classic Filipino strong brew.',
     description:
@@ -44,7 +42,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Sagada Heirloom',
     category: 'coffee',
     price: 650,
-    image: image('sagada'),
+    image: placeholderImage('coffee', 2),
     imageAlt: 'Light-roasted Sagada heirloom coffee beans in a paper bag',
     shortDescription: 'Small-lot heirloom Arabica with bright, floral acidity.',
     description:
@@ -59,7 +57,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Ethiopia Yirgacheffe',
     category: 'coffee',
     price: 720,
-    image: image('yirgacheffe'),
+    image: placeholderImage('coffee', 3),
     imageAlt: 'Ethiopia Yirgacheffe coffee beans beside a cup',
     shortDescription: 'Washed Ethiopian classic — citrusy, tea-like and clean.',
     description:
@@ -74,7 +72,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Colombia Huila',
     category: 'coffee',
     price: 590,
-    image: image('huila'),
+    image: placeholderImage('coffee', 4),
     imageAlt: 'Colombia Huila medium roast coffee beans',
     shortDescription: 'Balanced and sweet, an easy everyday cup.',
     description:
@@ -89,7 +87,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Mt. Apo Espresso Blend',
     category: 'coffee',
     price: 1250,
-    image: image('mtapo'),
+    image: placeholderImage('coffee', 5),
     imageAlt: 'One-kilo bag of Mt. Apo espresso blend coffee',
     shortDescription: 'Rich espresso blend for milk drinks, in a 1 kg café bag.',
     description:
@@ -106,7 +104,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Japanese Sencha Green Tea',
     category: 'tea',
     price: 520,
-    image: image('sencha'),
+    image: placeholderImage('tea', 0),
     imageAlt: 'Loose-leaf Japanese sencha green tea in a ceramic dish',
     shortDescription: 'Steamed green tea with a fresh, grassy sweetness.',
     description:
@@ -121,7 +119,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Jasmine Green Pearls',
     category: 'tea',
     price: 680,
-    image: image('jasmine'),
+    image: placeholderImage('tea', 1),
     imageAlt: 'Hand-rolled jasmine green tea pearls',
     shortDescription: 'Hand-rolled green tea scented with fresh jasmine blossoms.',
     description:
@@ -136,7 +134,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Assam Breakfast Tea',
     category: 'tea',
     price: 380,
-    image: image('assam'),
+    image: placeholderImage('tea', 2),
     imageAlt: 'Malty Assam black tea leaves',
     shortDescription: 'Strong, malty black tea that loves a splash of milk.',
     description:
@@ -151,7 +149,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Ceylon Earl Grey',
     category: 'tea',
     price: 450,
-    image: image('earlgrey'),
+    image: placeholderImage('tea', 3),
     imageAlt: 'Earl Grey black tea leaves with bergamot',
     shortDescription: 'Ceylon black tea with natural bergamot oil.',
     description:
@@ -166,7 +164,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Darjeeling First Flush',
     category: 'tea',
     price: 890,
-    image: image('darjeeling'),
+    image: placeholderImage('tea', 4),
     imageAlt: 'Light, greenish Darjeeling first flush tea leaves',
     shortDescription: 'The "champagne of teas" — light, floral and muscatel.',
     description:
@@ -183,7 +181,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Ceramic Pour-Over Dripper',
     category: 'equipment',
     price: 950,
-    image: image('dripper'),
+    image: placeholderImage('equipment', 0),
     imageAlt: 'White ceramic cone pour-over coffee dripper',
     shortDescription: 'Cone dripper for a clean, bright single cup.',
     description:
@@ -196,7 +194,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Gooseneck Pour-Over Kettle',
     category: 'equipment',
     price: 2450,
-    image: image('kettle'),
+    image: placeholderImage('equipment', 1),
     imageAlt: 'Matte black stainless-steel gooseneck kettle',
     shortDescription: 'Precise, steady pour for hand-brewed coffee and tea.',
     description:
@@ -209,7 +207,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Glass French Press',
     category: 'equipment',
     price: 1290,
-    image: image('frenchpress'),
+    image: placeholderImage('equipment', 2),
     imageAlt: 'Glass French press with a stainless-steel frame',
     shortDescription: 'Full-bodied coffee or loose-leaf tea, no filters needed.',
     description:
@@ -222,7 +220,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Hand Burr Grinder',
     category: 'equipment',
     price: 3200,
-    image: image('grinder'),
+    image: placeholderImage('equipment', 3),
     imageAlt: 'Stainless-steel manual burr coffee grinder',
     shortDescription: 'Consistent grind, from espresso-fine to press-coarse.',
     description:
@@ -235,7 +233,7 @@ const PRODUCTS: readonly Product[] = [
     name: 'Glass Tea Infuser Mug',
     category: 'equipment',
     price: 690,
-    image: image('infuser'),
+    image: placeholderImage('equipment', 4),
     imageAlt: 'Double-walled glass mug with a removable tea infuser',
     shortDescription: 'Double-walled mug with a removable fine-mesh infuser.',
     description:

@@ -34,7 +34,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <Link
               to={to}
               state={linkState}
-              className="rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0"
             >
               {product.name}
             </Link>

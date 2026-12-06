@@ -35,7 +35,7 @@ function CartLineItem({ line }: CartLineItemProps) {
         <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h2 className="font-medium">
-              <Link to={`/products/${product.id}`} className="rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+              <Link to={`/products/${product.id}`} className="inline-flex min-h-11 items-center rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0">
                 {product.name}
               </Link>
             </h2>

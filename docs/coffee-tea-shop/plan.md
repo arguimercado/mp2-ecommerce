@@ -202,7 +202,7 @@ Tools: **Vitest + jsdom + Testing Library**. Route tests render the real route o
 ## Risks, Rollout & Open Points
 - **Risk: `strict` is currently off.** Turning it on may surface errors in the generated shadcn files. This is fixed in T01 before any new code is written.
 - **Risk: radix-nova controls are compact** (often under 44 px). Mitigation: size utilities on mobile, checked in the AC-19 manual pass.
-- **Risk: placeholder images** (seeded picsum URLs, the existing convention) won't show real coffee. The image is a single field per product, so swapping in real photos later changes only the data file. Coffee-themed photos would make the README screenshots look better.
+- **Risk: placeholder images.** ~~Seeded picsum URLs~~ (changed in T19: random stock photos such as a lion or a concert didn't fit the shop, and the spec default is *generated* placeholders). Products now use themed SVG illustrations from `src/lib/placeholder-image.ts` (beans / leaf / cup, per-product colours), inlined as data URIs so they need no network. The image is a single field per product, so real photos can replace them later in the data file only.
 - **Risk: Vercel deep links** return 404 without an SPA rewrite. `vercel.json` handles this in T20.
 - **Not a git repo yet.** T00 runs `git init` so every task can be its own commit, which also helps the grading.
 - **Rollout:** local → GitHub (public repo) → Vercel (stretch). No environment variables or secrets are needed.

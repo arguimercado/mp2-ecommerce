@@ -71,8 +71,9 @@ Every task is one commit. A task is "done" only when `npm run typecheck`, `npm r
       Note: Detail and cart routes were registered in T16/T17 and the inline 404 replaced in T13; this task adds router.test.tsx (7 tests: /, /products, detail, unknown product, /cart, unknown path, shared layout) and HydrateFallback: AppLoading on the root route (React Router otherwise warns and renders nothing while first-load loaders run). A console-warning test for that was dropped: it passed even without the fallback (the warning isn't emitted under Vitest). Build: 521 kB JS / 167 kB gzip — over Vite's 500 kB notice, within the spec's load target; no code-splitting (not in plan).
 
 ## Verification
-- [ ] **T19** [TEST] Manual responsive and a11y pass at 360, 768, 1440 px on all pages: no horizontal scroll, tap targets ≥ 44 px, keyboard-only flow listing → detail → cart → order, visible focus; fix any findings — covers AC-19, AC-20
+- [x] **T19** [TEST] Manual responsive and a11y pass at 360, 768, 1440 px on all pages: no horizontal scroll, tap targets ≥ 44 px, keyboard-only flow listing → detail → cart → order, visible focus; fix any findings — covers AC-19, AC-20
       Done when: the checklist is ticked in the README "Testing" section.
+      Note: Automated pass in real Chrome (Playwright, scratchpad script) over 9 page states × 360/768/1440 px: no horizontal scroll; grid 1/2/4 columns; 0 console errors/warnings; keyboard-only flow skip link → product → add → cart → increase → place order works at 1440 and 360 with visible focus, focus lands on 'Order placed'. Fixed: product-name links on cards and cart lines were 18–21 px tall on mobile (now min 44 px). Visual review: random picsum photos (lion, concert…) replaced with generated themed SVG illustrations (lib/placeholder-image.ts + test), matching the spec's 'generated placeholders' default; plan.md risk note updated. Results go into the README Testing section in T22.
 
 ## Delivery
 - [ ] **T20** [INFRA] Add `vercel.json` with an SPA rewrite (`/(.*)` → `/index.html`); `npm run build && npm run preview` deep-link check
