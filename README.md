@@ -4,6 +4,8 @@ A React + TypeScript e-commerce frontend built for Mini Project 2 (AIM-FSDAI).
 
 **Author:** Arnold G. Mercado
 
+**Live demo:** <https://mp2-ecommerce.vercel.app/products>
+
 ## Product
 
 Brew & Leaf sells specialty coffee beans, loose-leaf teas and brewing equipment, priced in Philippine pesos (₱). This is a different product category from my capstone.
